@@ -4,11 +4,13 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
+const MAX_LEN = 199; // harness gate: entry must be 1-199 characters
+
 const LINE =
   "This isn't just ice — it's the last cube ever cut from the iceberg your grandfather proposed on, and I'm only selling it because rent's due.";
 
-if (LINE.length < 1 || LINE.length > 199) {
-  throw new Error(`entry must be 1-199 characters, got ${LINE.length}`);
+if (LINE.length < 1 || LINE.length > MAX_LEN) {
+  throw new Error(`entry must be 1-${MAX_LEN} characters, got ${LINE.length}`);
 }
 if (!LINE.trim()) {
   throw new Error("entry must not be only white space");
